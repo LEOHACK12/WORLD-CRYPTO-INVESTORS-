@@ -1,9 +1,604 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>NovaWealth | Investment Platform</title>
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
 
+    body {
+      background: #f4f7fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1300px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header / Navigation */
+    .top-nav {
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e9edf4;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b2b5e, #1a4b8c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #0b2b5e;
+    }
+
+    .user-badge {
+      background: #eef2ff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: #0b2b5e;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: 2rem;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: #0b2b5e;
+      color: white;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #0b2b5e;
+      color: #0b2b5e;
+    }
+
+    .btn-outline:hover {
+      background: #0b2b5e;
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Main layout */
+    .main-layout {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #f8fafd;
+      padding: 1.8rem 1rem;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #334155;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .sidebar a.active, .sidebar a:hover {
+      background: #e0e7ff;
+      color: #0b2b5e;
+      font-weight: 600;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 2rem;
+      background: white;
+      min-height: 500px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      margin-bottom: 1.8rem;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: #f9fafb;
+      border-radius: 1.2rem;
+      padding: 1.3rem;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .transaction-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .transaction-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .input-group {
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    input, select {
+      padding: 0.8rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 1rem;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .admin-badge {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0.2rem 0.8rem;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+
+    hr {
+      margin: 1.2rem 0;
+      border: 0.5px solid #e2e8f0;
+    }
+
+    @media (max-width: 750px) {
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .content-area {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
 <body>
-  <h1>WORLD CRYPTO INVESTORS</h1>
-  <p>WorldCryptoInvestment.com) markets itself as a crypto investment platform that promises high daily returns and “expert-managed” growth of your digital assets. Its website highlights big profit percentages and easy signup steps</p>
-  <img src="https://WORLD-CRYPTO-INVESTORS.com/articles/github-pages-via-web-app/happy-ice-cream.gif" />
-</body>
+<div class="app-container" id="appContainer">
+  <!-- dynamic content injected via JavaScript -->
+</div>
 
+<script>
+  (function() {
+    // ----- Mock Database -----
+    const DB = {
+      users: [
+        {
+          id: 'u1',
+          fullName: 'Alex Johnson',
+          email: 'alex@demo.com',
+          password: 'pass123',
+          balance: 12500.75,
+          role: 'user',
+          transactions: [
+            { id: 't1', type: 'deposit', amount: 5000, date: '2026-04-28', method: 'Bank Transfer' },
+            { id: 't2', type: 'withdraw', amount: -1200, date: '2026-04-25', method: 'Crypto' },
+            { id: 't3', type: 'deposit', amount: 2500, date: '2026-04-20', method: 'Card' }
+          ]
+        },
+        {
+          id: 'admin1',
+          fullName: 'Admin Master',
+          email: 'admin@nova.com',
+          password: 'admin123',
+          balance: 0,
+          role: 'admin',
+          transactions: []
+        }
+      ],
+      currentUser: null
+    };
+
+    // ----- State & Helper -----
+    let currentView = 'login'; // login | signup | dashboard | admin
+    const app = document.getElementById('appContainer');
+
+    function render() {
+      if (!DB.currentUser) {
+        if (currentView === 'signup') renderSignup();
+        else renderLogin();
+      } else {
+        if (DB.currentUser.role === 'admin' && currentView === 'admin') {
+          renderAdminPanel();
+        } else {
+          renderDashboard();
+        }
+      }
+    }
+
+    function formatCurrency(amount) {
+      return '$' + parseFloat(amount).toFixed(2);
+    }
+
+    function getLastTransactions(limit = 4) {
+      if (!DB.currentUser) return [];
+      return [...DB.currentUser.transactions].sort((a,b) => (a.date < b.date ? 1 : -1)).slice(0, limit);
+    }
+
+    // ----- Authentication -----
+    function loginUser(email, password) {
+      const user = DB.users.find(u => u.email === email && u.password === password);
+      if (user) {
+        DB.currentUser = { ...user };
+        currentView = (user.role === 'admin') ? 'admin' : 'dashboard';
+        render();
+      } else {
+        alert('Invalid credentials');
+      }
+    }
+
+    function signupUser(name, email, password) {
+      if (DB.users.find(u => u.email === email)) {
+        alert('Email already registered');
+        return;
+      }
+      const newUser = {
+        id: 'u' + Date.now(),
+        fullName: name,
+        email: email,
+        password: password,
+        balance: 0,
+        role: 'user',
+        transactions: []
+      };
+      DB.users.push(newUser);
+      DB.currentUser = { ...newUser };
+      currentView = 'dashboard';
+      render();
+    }
+
+    function logout() {
+      DB.currentUser = null;
+      currentView = 'login';
+      render();
+    }
+
+    // ----- Transactions (Deposit / Withdraw) -----
+    function addTransaction(type, amount, method = 'Manual') {
+      if (!DB.currentUser || DB.currentUser.role === 'admin') return;
+      const user = DB.users.find(u => u.id === DB.currentUser.id);
+      if (!user) return;
+      
+      const numericAmount = parseFloat(amount);
+      if (isNaN(numericAmount) || numericAmount <= 0) {
+        alert('Enter valid amount');
+        return false;
+      }
+
+      if (type === 'withdraw' && user.balance < numericAmount) {
+        alert('Insufficient balance');
+        return false;
+      }
+
+      const txAmount = type === 'withdraw' ? -numericAmount : numericAmount;
+      user.balance += txAmount;
+      
+      const transaction = {
+        id: 'tx' + Date.now(),
+        type: type,
+        amount: txAmount,
+        date: new Date().toISOString().slice(0,10),
+        method: method
+      };
+      user.transactions.push(transaction);
+      
+      // Update current user reference
+      DB.currentUser = { ...user };
+      render();
+      return true;
+    }
+
+    // ----- Admin: Update user balance manually -----
+    function adminUpdateBalance(userId, newBalance) {
+      const user = DB.users.find(u => u.id === userId);
+      if (user && user.role !== 'admin') {
+        const balanceNum = parseFloat(newBalance);
+        if (!isNaN(balanceNum) && balanceNum >= 0) {
+          user.balance = balanceNum;
+          alert('Balance updated');
+          render();
+        } else {
+          alert('Invalid balance');
+        }
+      }
+    }
+
+    // ----- RENDER FUNCTIONS -----
+    function renderLogin() {
+      app.innerHTML = `
+        <div style="max-width:450px; margin:3rem auto; padding:2rem;">
+          <div class="logo" style="font-size:2.2rem; text-align:center; margin-bottom:1.5rem;">NovaWealth</div>
+          <div class="card">
+            <h2 style="margin-bottom:1.2rem;"><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" id="loginEmail" placeholder="alex@demo.com / admin@nova.com" value="alex@demo.com">
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" id="loginPassword" placeholder="pass123 / admin123" value="pass123">
+            </div>
+            <button class="btn" style="width:100%; margin-top:1rem;" id="loginBtn"><i class="fas fa-arrow-right"></i> Login</button>
+            <p style="margin-top:1.2rem; text-align:center;">Don't have an account? <a href="#" id="goSignupLink" style="color:#0b2b5e; font-weight:600;">Sign up</a></p>
+            <p style="font-size:0.8rem; color:#64748b; margin-top:0.5rem;">Demo: user alex@demo.com / pass123 | admin admin@nova.com / admin123</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('loginBtn').addEventListener('click', () => {
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPassword').value;
+        loginUser(email, pass);
+      });
+      document.getElementById('goSignupLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        currentView = 'signup';
+        render();
+      });
+    }
+
+    function renderSignup() {
+      app.innerHTML = `
+        <div style="max-width:450px; margin:3rem auto; padding:2rem;">
+          <div class="logo" style="font-size:2.2rem; text-align:center; margin-bottom:1.5rem;">NovaWealth</div>
+          <div class="card">
+            <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+            <div class="input-group">
+              <label>Full Name</label>
+              <input type="text" id="signName" placeholder="Jane Smith">
+            </div>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" id="signEmail" placeholder="jane@example.com">
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" id="signPassword" placeholder="Min 4 chars">
+            </div>
+            <button class="btn" style="width:100%; margin-top:1rem;" id="signupBtn"><i class="fas fa-check"></i> Sign Up</button>
+            <p style="margin-top:1rem; text-align:center;">Already registered? <a href="#" id="goLoginLink" style="color:#0b2b5e;">Login</a></p>
+          </div>
+        </div>
+      `;
+      document.getElementById('signupBtn').addEventListener('click', () => {
+        const name = document.getElementById('signName').value.trim();
+        const email = document.getElementById('signEmail').value.trim();
+        const pass = document.getElementById('signPassword').value;
+        if (!name || !email || pass.length < 3) {
+          alert('Fill all fields correctly');
+          return;
+        }
+        signupUser(name, email, pass);
+      });
+      document.getElementById('goLoginLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        currentView = 'login';
+        render();
+      });
+    }
+
+    function renderDashboard() {
+      const user = DB.currentUser;
+      if (!user) return;
+      const lastTx = getLastTransactions(4);
+      
+      app.innerHTML = `
+        <div class="top-nav">
+          <span class="logo">NovaWealth</span>
+          <div class="nav-links">
+            <a href="#"><i class="fas fa-chart-line"></i> Portfolio</a>
+            <span class="user-badge"><i class="fas fa-user-circle"></i> ${user.fullName}</span>
+            ${user.role === 'admin' ? '<button class="btn btn-sm" id="goAdminBtn"><i class="fas fa-shield-alt"></i> Admin</button>' : ''}
+            <button class="btn btn-outline btn-sm" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+          </div>
+        </div>
+        <div class="main-layout">
+          <div class="sidebar">
+            <a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="#"><i class="fas fa-wallet"></i> Portfolio</a>
+            <a href="#"><i class="fas fa-exchange-alt"></i> Transactions</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+          </div>
+          <div class="content-area">
+            <h2 style="margin-bottom:1.2rem;"><i class="fas fa-hand-holding-usd"></i> Portfolio Overview</h2>
+            <div class="flex-row">
+              <div class="stat-box"><strong>Balance</strong><br><span style="font-size:1.8rem; font-weight:700;">${formatCurrency(user.balance)}</span></div>
+              <div class="stat-box"><strong>Total Deposits</strong><br><span style="font-size:1.4rem;">${formatCurrency(user.transactions.filter(t=>t.type==='deposit').reduce((a,b)=>a+Math.abs(b.amount),0))}</span></div>
+            </div>
+
+            <div class="card" style="margin-top:1.5rem;">
+              <h3><i class="fas fa-credit-card"></i> Deposit / Withdraw</h3>
+              <div class="flex-row" style="align-items: flex-end;">
+                <div class="input-group" style="flex:2;">
+                  <label>Amount ($)</label>
+                  <input type="number" id="txAmount" placeholder="100" step="0.01" min="1">
+                </div>
+                <div class="input-group" style="flex:1;">
+                  <label>Method</label>
+                  <select id="txMethod">
+                    <option>Bank Transfer</option>
+                    <option>Crypto</option>
+                    <option>Card</option>
+                  </select>
+                </div>
+                <button class="btn" id="depositBtn"><i class="fas fa-arrow-down"></i> Deposit</button>
+                <button class="btn btn-outline" id="withdrawBtn"><i class="fas fa-arrow-up"></i> Withdraw</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3><i class="fas fa-history"></i> Last Transactions</h3>
+              ${lastTx.length === 0 ? '<p>No transactions yet.</p>' : `
+                <ul class="transaction-list">
+                  ${lastTx.map(tx => `
+                    <li>
+                      <span><i class="fas ${tx.type==='deposit' ? 'fa-arrow-down text-green' : 'fa-arrow-up text-red'}" style="color:${tx.type==='deposit'?'#16a34a':'#dc2626'};"></i> ${tx.type.toUpperCase()}</span>
+                      <span>${formatCurrency(Math.abs(tx.amount))}</span>
+                      <span>${tx.date}</span>
+                      <span style="color:#64748b;">${tx.method || ''}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Event listeners for dashboard
+      document.getElementById('logoutBtn')?.addEventListener('click', logout);
+      document.getElementById('goAdminBtn')?.addEventListener('click', () => {
+        currentView = 'admin';
+        render();
+      });
+      document.getElementById('depositBtn')?.addEventListener('click', () => {
+        const amount = document.getElementById('txAmount').value;
+        const method = document.getElementById('txMethod').value;
+        addTransaction('deposit', amount, method);
+      });
+      document.getElementById('withdrawBtn')?.addEventListener('click', () => {
+        const amount = document.getElementById('txAmount').value;
+        const method = document.getElementById('txMethod').value;
+        addTransaction('withdraw', amount, method);
+      });
+    }
+
+    function renderAdminPanel() {
+      const users = DB.users.filter(u => u.role !== 'admin');
+      app.innerHTML = `
+        <div class="top-nav">
+          <span class="logo">NovaWealth <span class="admin-badge">ADMIN</span></span>
+          <div class="nav-links">
+            <button class="btn btn-sm" id="backToDashboardBtn"><i class="fas fa-arrow-left"></i> Dashboard</button>
+            <button class="btn btn-outline btn-sm" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+          </div>
+        </div>
+        <div style="padding:2rem;">
+          <h2><i class="fas fa-users-cog"></i> Admin Panel - User Management</h2>
+          <div class="card" style="margin-top:1.5rem;">
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#f1f5f9;"><th>Name</th><th>Email</th><th>Balance</th><th>Update Balance</th></tr>
+                </thead>
+                <tbody>
+                  ${users.map(u => `
+                    <tr style="border-bottom:1px solid #e2e8f0;">
+                      <td style="padding:0.8rem;">${u.fullName}</td>
+                      <td>${u.email}</td>
+                      <td><strong>${formatCurrency(u.balance)}</strong></td>
+                      <td>
+                        <input type="number" id="balance_${u.id}" value="${u.balance}" step="0.01" style="width:100px; padding:0.4rem; margin-right:0.5rem;">
+                        <button class="btn btn-sm update-bal-btn" data-userid="${u.id}">Save</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem; color:#475569;"><i class="fas fa-info-circle"></i> Modify user balances directly.</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('backToDashboardBtn')?.addEventListener('click', () => {
+        currentView = 'dashboard';
+        render();
+      });
+      document.getElementById('adminLogoutBtn')?.addEventListener('click', logout);
+      document.querySelectorAll('.update-bal-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const userId = e.target.getAttribute('data-userid');
+          const input = document.getElementById(`balance_${userId}`);
+          if (input) {
+            adminUpdateBalance(userId, input.value);
+          }
+        });
+      });
+    }
+
+    // initial render
+    render();
+  })();
+</script>
+</body>
 </html>
